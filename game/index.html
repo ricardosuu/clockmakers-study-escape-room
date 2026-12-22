@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Study — Escape Room</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◷</span> The Clockmaker's Study</div>
+    <div class="stats">
+      <span id="clockStat" title="Elapsed time">⏱ 00:00</span>
+      <span id="stepStat" title="Actions taken">👣 0 steps</span>
+      <span id="lockStat" title="Locks opened">🔒 0 / 3 locks</span>
+    </div>
+    <div class="top-actions">
+      <button id="hintBtn" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="soundBtn" type="button">🔊 Sound</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <main id="stageWrap">
+    <canvas id="room" width="1280" height="720" aria-label="A lamplit clockmaker's study. Click objects to inspect them."></canvas>
+    <div id="hoverLabel" hidden></div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="bottombar">
+    <section id="inventoryBox" aria-label="Inventory">
+      <div class="inv-title">🎒 Inventory</div>
+      <div id="inventory"></div>
+    </section>
+    <p id="message" role="status">You wake in the clockmaker's study. The door is locked — three locks, one quiet room. Click anything that catches your eye.</p>
+  </footer>
+</div>
+
+<div id="overlay" hidden>
+  <div id="modal" role="dialog" aria-modal="true">
+    <button id="modalClose" type="button" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
